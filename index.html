@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurante Lemon Tree</title>
+    <style>
+      /* Estilos generales */
+      body {
+          font-family: 'Arial', sans-serif;
+          line-height: 1.6;
+          color: #333;
+          margin: 0;
+          padding: 0;
+          background-color: #f9f9f9;
+      }
+
+      .resolucion {
+        width: 99%;
+        text-align: center;
+      }
+
+      /* Estilos para el header */
+      header {
+          background-color: #fff;
+          box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+          padding: 20px 0;
+          position: sticky;
+          top: 0;
+          z-index: 100;
+      }
+
+      header img {
+          display: block;
+          margin: 0 auto;
+          max-width: 100%;
+          height: auto;
+          object-fit: contain;
+      }
+
+      /* Navegación */
+      nav {
+          margin-top: 20px;
+      }
+
+      .nav-links {
+          display: flex;
+          justify-content: center;
+          list-style: none;
+          padding: 0;
+          margin: 0;
+      }
+
+      .nav-links li {
+          margin: 0 15px;
+      }
+
+      .nav-links a {
+          text-decoration: none;
+          color: #4a7c59;
+          font-weight: 600;
+          transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+          color: #3a5a40;
+      }
+
+      /* Sección Hero */
+      #hero {
+          text-align: center;
+          padding: 50px 20px;
+          background-color: #f5f5f5;
+      }
+
+      #hero img {
+          max-width: 100%;
+          height: auto;
+          object-fit: cover;
+          border-radius: 10px;
+          margin-bottom: 40px;
+          box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      }
+
+      .call-to-action {
+          max-width: 800px;
+          margin: 0 auto;
+      }
+
+      .call-to-action h1 {
+          color: #4a7c59;
+          font-size: 2.5em;
+          margin-bottom: 20px;
+      }
+
+      .call-to-action h3 {
+          color: #3a5a40;
+          margin-top: 30px;
+      }
+
+      .btn {
+          display: inline-block;
+          background-color: #4a7c59;
+          color: white;
+          padding: 12px 30px;
+          border-radius: 5px;
+          text-decoration: none;
+          font-weight: bold;
+          margin-top: 20px;
+          transition: background-color 0.3s;
+      }
+
+      .btn:hover {
+          background-color: #3a5a40;
+      }
+
+      /* Sección Menú */
+      #Menú {
+          padding: 30px 10px;
+          margin: 0 auto;
+          max-width: 700px;
+          background-color: white;
+          border-radius:10px;
+          box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+      }
+
+      .Categoría h2 {
+          color: #4a7c59;
+          font-size: 1.8em;
+          margin-bottom:10px;
+      }
+      
+      .Categoría h4 {
+          color: #4a7c59;
+          margin-bottom: 10px;
+      }
+
+      .Categoría ul {
+        list-style: none;
+        padding: 5px;
+      }
+
+      .Categoría a {
+        margin-bottom: 20px;
+        background-color: white;
+        padding: 10px;
+        border-radius: 5px;
+        position:relative;
+      }
+
+      .Categoría li {
+       margin-bottom: 25px;
+       padding-bottom: 15px;
+       border-bottom: 1px dashed #ddd;
+      }
+
+      .Categoría li:last-child {
+          border-bottom: none;
+      }
+
+      .img-derecha {
+          float: none;
+          margin-left: 20px;
+          margin-bottom: 20px;
+          border-radius: 8px;
+          box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+          max-width: 100%;
+          height: auto;
+          object-fit: cover;
+      }
+      
+      /* Sección Reservas */
+      #Reservas {
+          background-color: #f5f5f5;
+          padding: 50px 20px;
+          text-align: center;
+      }
+
+      #Reservas h2 {
+          color: #4a7c59;
+          font-size: 2em;
+          margin-bottom: 30px;
+      }
+
+      #form-reserva {
+          max-width: 600px;
+          margin: 0 auto;
+          background-color: white;
+          padding: 30px;
+          border-radius: 8px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      }
+
+      #form-reserva div {
+          margin-bottom: 20px;
+          text-align: left;
+      }
+
+      #form-reserva label {
+          display: block;
+          margin-bottom: 8px;
+          color: #3a5a40;
+          font-weight: 600;
+      }
+
+      #form-reserva input,
+      #form-reserva select {
+          width: 100%;
+          padding: 10px;
+          border: 1px solid #ddd;
+          border-radius: 5px;
+          font-size: 16px;
+      }
+
+      #form-reserva button {
+          background-color: #4a7c59;
+          color: white;
+          border: none;
+          padding: 12px 30px;
+          border-radius: 5px;
+          font-size: 16px;
+          cursor: pointer;
+          transition: background-color 0.3s;
+      }
+
+      #form-reserva button:hover {
+          background-color: #3a5a40;
+      }
+
+      /* Sección Contacto */
+      #contacto {
+          background-color: #f5f5f5;
+          padding: 50px 20px;
+          text-align: center;
+      }
+
+      #Contacto {
+          padding: 50px 20px;
+          max-width: 600px;
+          margin: 0 auto;
+          text-align: center;
+          background-color: white;
+          border-radius: 8px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.05);   
+      }
+      
+      #Contacto h2 {
+          color: #4a7c59;
+          font-size: 2em;
+          margin-bottom: 30px;
+      }
+
+      #Contacto input[type="text"] {
+          width: 100%;
+          max-width: 500px;
+          padding: 10px;
+          border: 1px solid #ddd;
+          border-radius: 5px;
+          margin: 10px 0;
+      }
+
+      #Contacto button {
+          background-color: #4a7c59;
+          color: white;
+          border: none;
+          padding: 12px 30px;
+          border-radius: 5px;
+          font-size: 16px;
+          cursor: pointer;
+          transition: background-color 0.3s;
+          margin-top: 20px;
+      }
+
+      #Contacto button:hover {
+          background-color: #3a5a40;
+      }
+
+      /* Sección Ubicación */
+      #Ubicación {
+          padding: 50px 20px;
+          text-align: center;
+          background-color: #f5f5f5;
+      }
+
+      #Ubicación h2 {
+          color: #4a7c59;
+          font-size: 2em;
+          margin-bottom: 20px;
+      }
+
+      #Ubicación h5 {
+          margin-bottom: 30px;
+      }
+
+      #Ubicación iframe {
+          width: 100%;
+          max-width: 800px;
+          height: 450px;
+          border: none;
+          border-radius: 8px;
+          box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+          margin-top: 20px;
+      }
+
+      .Boton {
+          display: inline-block;
+          background-color: #4a7c59;
+          color: white;
+          padding: 12px 30px;
+          border-radius: 5px;
+          text-decoration: none;
+          font-weight: bold;
+          transition: background-color 0.3s;
+      }
+
+      .Boton:hover {
+          background-color: #3a5a40;
+      }
+
+      /* Secciones legales */
+      #Aviso legal,
+      #Politicas de privacidad {
+          padding: 40px 10px;
+          max-width: 700px;
+          margin: 0 auto;
+          text-align: justify;
+      }
+
+      #Avisolegal h6 {
+          color: #3a5a40;
+          margin-top: 20px;
+      }
+
+      /* Footer */
+      footer {
+          background-color: #4a7c59;
+          color: white;
+          padding: 5px 0;
+          text-align: center;
+      }
+
+      footer .nav-links a {
+          color: white;
+      }
+
+      footer .nav-links a:hover {
+          color: #e0e0e0;
+      }
+
+      footer a {
+          color: white;
+          text-decoration: none;
+          display: block;
+          margin-top: 5px;
+      }
+
+      /* Responsive */
+      @media (max-width: 767px) {
+          .Categoría {
+              padding: 10px;
+          }
+          img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+      }
+          
+      #Ubicación iframe {
+              height: 300px;
+      }
+
+      /* Optimización de imágenes */
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto 20px;
+      }
+
+      /* Estilos para la barra legal */
+      .legal-container {
+          display: flex;
+          justify-content: center;
+          margin: 20px auto;
+          max-width: 800px;
+      }
+      
+      .legal-bar {
+          background-color: #4a7c59;
+          color: white;
+          padding: 12px 0;
+          border-radius: 5px;
+          box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+          width: 100%;
+          text-align: center;
+      }
+      
+      .legal-links {
+          display: flex;
+          justify-content: center;
+          gap: 30px;
+          list-style: none;
+          padding: 0;
+          margin: 0;
+      }
+      
+      .legal-links a {
+          color: white;
+          text-decoration: none;
+          font-weight: bold;
+          font-size: 1em;
+          padding: 5px 10px;
+          transition: all 0.3s ease;
+      }
+      
+      .legal-links a:hover {
+          background-color: rgba(255,255,255,0.2);
+          border-radius: 3px;
+      }
+      
+      /* Estilos para el contenido legal */
+      .legal-content {
+          display: none;
+          background-color: white;
+          padding: 20px;
+          margin: 15px auto;
+          max-width: 800px;
+          border-radius: 5px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+          text-align: left;
+      }
+      
+      .legal-content h6 {
+          color: #4a7c59;
+          margin-top: 20px;
+      }
+      
+      .legal-content p {
+          margin-bottom: 15px;
+          line-height: 1.5;
+          color: #333;
+      }
+    </style>
+  <style type="text/css">
+
+
+</style>
+<script>
+
+</script>
+</head>
+  <body>
+    <header>
+      <div style="text-align:center;">
+          <img src="Logo.jpg" alt="logo" width="200" height="150">   
+      </div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#hero">Inicio</a></li>
+          <li><a href="#Menú">Menú</a></li>
+          <li><a href="#Reservas">Reservas</a></li>
+          <li><a href="#" id="contacto-link">Contacto</a></li>
+          <li><a href="#Ubicación">Ubicación</a></li>
+        </ul>
+      </nav>
+    </header>
+    
+    <section id="hero">
+      <div style="text-align:center;">
+          <img src="Imagen.jpg" alt="logo" width="300" height="200">
+      </div>
+      <div class="call-to-action">
+        <h1>🍋Bienvenido a Lemon Tree</h1>
+        <h3>El sabor del Mediterráneo en el corazón de tu ciudad</h3>
+        <p>En Lemon Tree, cada plato cuenta una historia: la brisa marina de la costa griega, el aroma del tomillo silvestre en las colinas italianas y la calidez de los atardeceres españoles. 
+          Nuestra propuesta gastronómica une lo mejor de la cocina mediterránea con un enfoque moderno, fresco y saludable.</p>
+
+        <h3>🌿 Cocina de temporada, sencilla y sabrosa</h3>
+        <p>Trabajamos con ingredientes locales y de temporada, priorizando la calidad y el respeto por el producto. Nuestra carta combina platos clásicos como ensaladas frescas, pastas artesanales, pescados al horno y carnes a la brasa, con toques creativos y opciones vegetarianas y sin gluten.</p>
+
+        <h3>🍷 Un espacio para relajarte y disfrutar</h3>
+        <p>El ambiente de Lemon Tree está inspirado en la luz, los colores y la serenidad del Mediterráneo. Te ofrecemos un espacio acogedor con decoración natural, terraza al aire libre, música suave y un servicio cercano.</p>   
+        <a href="#reserva" class="btn">Reserva tu mesa</a>    
+      </div>
+    </section>
+
+    <section id="Menú" style="padding: 30px 20px; margin: 30px auto; max-width: 800px; background-color: #fff9f5; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+      <!-- Categoría Entradas -->
+      <div class="Categoría" style="margin-bottom: 40px; padding: 20px; background-color: white; border-radius: 10px; box-shadow: 0 3px 6px rgba(0,0,0,0.05);">
+        <h2 style="color: #4a7c59; font-size: 1.8em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #f4a261;">
+          🥗 Entradas
+        </h2>
+        <div style="display: flex; flex-direction: column; align-items: flex-start;">
+            <img src="Ensalada.jpg" alt="ensalada" style="max-width:100%;height:auto">
+                  
+          <ul style="list-style: none; padding: 0; margin: 0; width: 100%;">
+            <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;"></li>
+            <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+              <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">
+                Ensalada Griega Tradicional
+              </h4>
+              <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">
+                Tomate, pepino, cebolla roja, aceitunas kalamata y queso feta con aceite de oliva virgen extra. 
+                <strong>7,90 €</strong>
+              </p>
+            </li>
+            <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+              <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">
+                Tabla de quesos mediterráneos
+              </h4>	
+              <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">
+                Selección de quesos de cabra, feta, manchego y ricotta con frutos secos y mermelada casera. 
+                <strong>11,50 €</strong>
+              </p>
+            </li>
+            <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+              <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">
+                Mejillones al vapor con vino blanco y limón
+              </h4>
+              <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">
+                Mejillones gallegos cocinados con vino blanco, ajo, perejil y ralladura de limón. 
+                <strong>8,90 €</strong>
+              </p>
+            </li>
+            <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+              <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">
+                Burrata con tomate confitado y albahaca
+              </h4>
+              <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">
+                Burrata cremosa sobre cama de tomate cherry confitado, albahaca fresca y reducción de balsámico. 
+                <strong>9,80 €</strong>
+              </p>
+            </li>
+            <li style="margin-bottom: 10px; padding-bottom: 15px;">
+              <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">
+                Sardinas a la parrilla
+              </h4>
+              <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">
+                Sardinas hechas a la parrilla adobadas con especies y limón. 
+                <strong>9,80 €</strong>
+              </p>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="Categoría" style="margin-bottom: 40px; padding: 20px; background-color: white; border-radius: 10px; box-shadow: 0 3px 6px rgba(0,0,0,0.05);">
+        <h2 style="color: #4a7c59; font-size: 1.8em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #f4a261;">
+          🍝 Platos principales
+        </h2>
+        <div style="display: flex; flex-direction: column; align-items: flex-start;">
+          
+            <img src="paella.jpg" alt="Paella" style="max-width: 100%; height:auto">
+          
+          <ul style="list-style: none; padding: 0; margin: 0; width: 100%;">
+            <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+              <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">
+                Lubina al horno con verduras
+              </h4>
+              <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">
+                Lubina fresca con calabacín, berenjena y cítricos. 
+                <strong>14,90 €</strong>
+              </p>
+            </li>
+            <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+              <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">
+                Risotto de setas y parmesano
+              </h4>
+              <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">
+                Cremoso arroz con boletus y parmesano curado. 
+                <strong>12,80 €</strong>
+              </p>
+            </li>
+            <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+              <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">
+                Pollo marinado con limón y tomillo
+              </h4>
+              <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">
+                Muslo al horno con especias mediterráneas, patata asada y ensalada. 
+                <strong>13,50 €</strong>
+              </p>
+            </li>
+            <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+              <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">
+                Pasta al pesto de albahaca
+              </h4>
+              <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">
+                Pasta fresca con pesto casero, piñones y queso Grana Padano. 
+                <strong>11,90 €</strong>
+              </p>
+            </li>
+            <li style="margin-bottom: 10px; padding-bottom: 15px;">
+              <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">
+                Moussaka vegetal
+              </h4>
+              <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">
+                Lasaña griega de berenjena, calabacín, tomate y bechamel de avena. 
+                <strong>12,20 €</strong>
+              </p>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="Categoría" style="margin-bottom: 40px; padding: 20px; background-color: white; border-radius: 10px; box-shadow: 0 3px 6px rgba(0,0,0,0.05);">
+        <h2 style="color: #4a7c59; font-size: 1.8em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #f4a261;">
+          🍰 Postres</h2>
+        <div style="display: flex; flex-direction: column; align-items: flex-start;">
+          <img src="Postre.jpg" alt="Postre" style="max-width: 100%; height:auto">
+          <ul style="list-style: none; padding: 0; margin: 0; width: 100%;">
+            <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+              <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Tarta de limón casera</h4>
+              <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">Base de galleta y crema cítrica de limón.
+                <strong>5,90 €</strong>
+              </p>
+            </li>
+            <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+              <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Yogur griego con miel y nueces</h4>
+              <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">Postre clásico fresco y natural.
+                <strong>4,80 €</strong>
+              </p>
+            </li>
+            <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+              <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Coulant de chocolate negro</h4>
+              <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">Bizcocho caliente con corazón fundente.
+                <strong>6,50 €</strong>
+              </p>
+            </li>
+            <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+              <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Helado artesanal de yogur y frambuesa</h4>
+              <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">Dos bolas con topping de frutas naturales.
+                <strong>4,50 €</strong>
+              </p>
+            </li>   
+          </ul>
+        </div>
+      </div>
+      
+      <ul class="bebidas-list"></ul>
+      <div class="Categoría" style="margin-bottom: 40px; padding: 20px; background-color: white; border-radius: 10px; box-shadow: 0 3px 6px rgba(0,0,0,0.05);">
+        <h2 style="color: #4a7c59; font-size: 1.8em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #f4a261;">
+          🥂 Bebidas</h2>
+        <div style="display: center; flex-direction: column; align-items: flex-start;">
+        
+            <img src="Tinto.jpg" alt="Bebida" width="300" height="150">
+                  
+          <ul style="list-style: none; padding: 0; margin: 0; width: 100%;">       
+            <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            </li>
+          </ul>
+          
+          <h4 style="color: #1c1c1c; margin: 15px 0 5px 0; font-size: 1.2em;">🍷 VINOS</h4>
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Ribera del Duero Joven</h4>
+            <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">Suave y afrutado · <strong>3,50€</strong> Copa / <strong>15,90€</strong> Botella</p>
+          </li>
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Monastrell de Jumilla</h4>
+            <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">Intenso y especiado 
+              <strong>4,00€</strong> Copa /<strong>17,00€</strong> Botella</p>
+          </li>
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Verdejo Rueda</h4>
+            <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">Fresco y afrutado</p> 
+              <strong>3,20€</strong> Copa <strong>14,50€</strong>/ Botella
+          </li>
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Albariño Rías Baixas</h4>
+            <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">Floral y elegante</p>
+              <strong>4,50€</strong> Copa /<strong>18,50€</strong> Botella Rosado.
+          </li>
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Rosé Navarra</h4>
+            <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">Ligero y refrescante <strong>3,00€</strong> Copa / <strong>13,90€</strong> Botella</p>
+          </li>
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #1c1c1c; margin: 15px 0 5px 0; font-size: 1.2em;">🍹 COCTELES FRESCOS</h4>       
+          </li>
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Lemon Tree Spritz</h4>
+            <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">Limoncello, prosecco, menta fresca.                                <strong>6,90 €</strong></p>
+          </li> 
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Mediterranean Mojito</h4>
+            <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">Ron blanco, hierbabuena, lima y romero·                            <strong>6,50 €</strong></p>
+          </li> 
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Negroni clásico</h4>
+            <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">Gin, vermut rojo y Campari·                                        <strong>7,00 €</strong></p>
+          </li> 
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Sangría de vino tinto o blanco</h4>
+            <p style="color: #555; margin: 5px 0 15px 0; line-height: 1.5;">Con fruta fresca.                                        <strong>4,00€</strong> vaso / <strong>11,00€</strong> Jarra</p>
+          </li> 
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #1c1c1c; margin: 15px 0 5px 0; font-size: 1.2em;">🧃 BEBIDAS SIN ALCOHOL</h4>       
+          </li>
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Agua mineral sin gas</h4>
+            <p><strong>2.00 €</strong></p>
+          </li> 
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Agua con gas</h4>
+            <p><strong>2,30 €</strong></p>
+          </li> 
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Refrescos variados (Coca-Cola, Fanta, Sprite...)</h4>
+            <p><strong>2,50 €</strong></p>
+          </li> 
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Zumo natural de naranja exprimido</h4>
+            <p><strong>3,00 €</strong></p>
+          </li> 
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Zumo de melocotón o piña (brick) </h4>
+            <p><strong>2,30 €</strong></p>
+          </li>
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Kombucha artesana (limón-jengibre o frutos rojos</h4>
+            <p><strong>3,80 €</strong></p>
+          </li> 
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #1c1c1c; margin: 15px 0 5px 0; font-size: 1.2em;">☕ CAFÉS &amp; INFUSIONES</h4>       
+          </li>
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Café solo / cortado / con leche·</h4>
+            <p><strong>1.50 €</strong></p>
+          </li> 
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Capuccino o café bombón</h4>
+            <p><strong>2,20 €</strong></p>
+          </li> 
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Té verde / rooibos / manzanilla / menta poleo</h4>
+            <p><strong>2,00 €</strong></p>
+          </li> 
+          <li style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #e9c46a;">
+            <h4 style="color: #4a7c59; margin: 15px 0 5px 0; font-size: 1.2em;">Té frío casero de hibisco con limón</h4>
+            <p><strong>2,80 €</strong></p>
+          </li>    
+        </div>   
+      </div>
+    </section>
+
+    <section id="Reservas">
+      <h2>Reserva tu mesa</h2>
+      <form id="form-reserva">
+        <div label="" for="name">Nombre<input type="text" id="name" required=""></div>
+        <div label="" for="Email">Email<input type="text" id="Email" required=""></div>
+        <div label="" for="Movil">Movil<input type="text" id="Movil" required=""></div>
+        <div label="" for="Personas">Personas<input type="text" id="Personas" required="" placeholder="Escríbir numero"></div>
+        <div label="" for="name">Mesa
+          <select>
+            <option>-</option>
+            <option>Exterior</option>
+            <option>Interior</option>
+          </select>
+        </div>
+        <div label="" for="name">Fecha y hora
+          <input type="datetime-local">
+        </div> 
+        <button type="Reservar">Reservar</button>
+      </form> 
+    </section> 
+    
+    <section id="Contacto">
+      <div id="contacto-content">
+        <h2>Contacto</h2>
+        <div id="form-contacto">
+          <h4>Teléfono</h4>
+          <p>3146423520</p>
+          <h4>Email</h4>
+          <p>Alejo@lemontree.com</p>
+          <h4>Escríbenos</h4>
+          <form id="Contact-form">
+            <input type="text" id="mensaje" placeholder="Escríbe aquí"> 
+            <button type="submit">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </section> 
+    
+    <section id="Ubicación">
+      <div id="ubicacion-content">
+        <h2>Ubicación</h2>
+        <h4>Pl. Virgen de la Peña, 13, 29650 Mijas, Málaga</h4>
+        <a href="https://maps.app.goo.gl/Q1LKgzJKTBC9eboF9" class="Boton">Cómo Llegar</a>
+        <br>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d109445.44237781112!2d-4.638215!3d36.595535!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd72e3fb3a056807%3A0xb9de262d177feae8!2sThe%20Lemon%20Tree!5e1!3m2!1ses!2ses!4v1753957644677!5m2!1ses!2ses" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+    
+    <!-- Barra legal delgada con enlaces -->
+    <div class="legal-container">
+      <div class="legal-bar">
+        <ul class="legal-links">
+          <li><a href="#" class="legal-link" data-target="aviso-content">Aviso legal</a></li>
+          <li><a href="#" class="legal-link" data-target="privacidad-content">Políticas de privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Contenido legal (oculto inicialmente) -->
+    <div id="aviso-content" class="legal-content">
+      <h6>I. Disposiciones generales</h6>
+      <p>1. Este Reglamento define las normas para la prestación de servicios electrónicos a través del sitio web ubicado en https://www.lemontree.com/ (en lo sucesivo, «Sitio Web»), para usuarios finales de Internet que visiten el Sitio Web (en lo sucesivo, «Usuario» o «Usuarios»).</p>
+      <p>2. Lemon tree S.L. (en lo sucesivo, el «Prestador de Servicios») , con sede en C/ Ramon y cajal 49(Moncofar, España) y provista de número CIF B-42567432. Lemon tree S.L. es una sociedad debidamente inscrita en el Registro Mercantil de Moncofar bajo el Tomo 345, Folio 53 y número de hoja M-65322</p>
+      <p>3. Los usuarios finales podrán contactar con Lemon tree S.L, a través de la siguiente dirección postal: Paseo de La C/ Ramon y cajal 49 (Moncofar-España)</p>
+
+      <h6>II. Servicio y uso del servicio</h6>
+      <p>1. El servicio prestado comprende:</p>
+      <p>a) El suministro del contenido del Sitio Web a los usuarios finales de la red de Internet relacionados con las actividades del Prestador de Servicios;</p>
+      <p>b) El suministro de formularios de contacto para gestionar consultas sobre las actividades del Prestador de Servicios y cooperación con este.</p>
+      <p>c) El suministro de un apartado de carreras profesionales donde el usuario final puede subir tu CV y/o aplicar a vacantes.</p>
+      <p>2. El servicio está disponible para los usuarios finales de Internet.</p>
+      <p>a) El servicio prestado está pensado para todos los usuarios finales de Internet que utilicen el Sitio Web.</p>
+      <p>b) El servicio se presta sin coste alguno.</p>
+      <p>c) El uso correcto del servicio es posible únicamente con un PC, Mac u ordenador similar conectado a Internet, equipado con un sistema operativo (Windows, Mac OS, Linux o similar) y un navegador web (Internet Explorer, Firefox, Chrome, Opera, Safari).</p>
+    </div>
+
+    <div id="privacidad-content" class="legal-content">
+      <p>Su privacidad</p>
+      <p>A continuación, puede cambiar la configuración de las cookies para nosotros y nuestros socios. Utilizamos cookies analíticas, funcionales y de marketing sólo si usted ha dado su consentimiento.Puede encontrar más información sobre las diferentes categorías de cookies que utilizamos en el sitio web a continuación.</p>
+      <p>Puede gestionar sus preferencias haciendo clic en "Aceptar todo" o "Gestionar cookies". Para cambiar sus preferencias de cookies, mueva el control deslizante junto a la categoría seleccionada. Tiene derecho a ver su configuración y a cambiarla en cualquier momento. Para obtener información detallada sobre cómo nosotros y nuestros socios utilizamos las cookies y procesamos sus datos, así como sobre sus derechos, consulte nuestra Política de Privacidad</p>
+    </div>
+    
+    <footer>
+      <p style="text-align: center; margin: 10px 0 0 0;">2025 Lemon tree@ - Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Manejar clic en el enlace de Contacto
+        const contactoLink = document.getElementById('contacto-link');
+        const contactoContent = document.getElementById('contacto-content');
+        
+        if (contactoLink && contactoContent) {
+          contactoLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Alternar visibilidad del contenido
+            if (contactoContent.style.display === 'none' || !contactoContent.style.display) {
+              contactoContent.style.display = 'block';
+              // Desplazarse a la sección
+              contactoContent.scrollIntoView({ behavior: 'smooth' });
+            } else {
+              contactoContent.style.display = 'none';
+            }
+          });
+        }
+        
+        // Manejar envío del formulario de contacto
+        const contactForm = document.getElementById('Contact-form');
+        if (contactForm) {
+          contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const mensaje = document.getElementById('mensaje').value;
+            console.log('Mensaje enviado:', mensaje);
+            
+            // Limpiar el formulario
+            e.target.reset();
+            
+            // Mostrar confirmación (opcional)
+            alert('Gracias por tu mensaje. Nos pondremos en contacto contigo pronto.');
+          });
+        }
+        
+        // Manejar clic en los enlaces legales
+        const legalLinks = document.querySelectorAll('.legal-link');
+        
+        legalLinks.forEach(link => {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('data-target');
+            const targetContent = document.getElementById(targetId);
+            
+            // Oculta todos los contenidos legales primero
+            document.querySelectorAll('.legal-content').forEach(content => {
+              if (content.id !== targetId) {
+                content.style.display = 'none';
+              }
+            });
+            
+            // Muestra/oculta el contenido clickeado
+            if (targetContent.style.display === 'none' || !targetContent.style.display) {
+              targetContent.style.display = 'block';
+            } else {
+              targetContent.style.display = 'none';
+            }
+          });
+        });
+      });
+    </script>
+  
+
+</body></html>
